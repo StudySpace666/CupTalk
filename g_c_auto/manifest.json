@@ -1,0 +1,30 @@
+{
+    "manifest_version": 3,
+    "name": "AI Media Bridge Pro",
+    "version": "2.0",
+    "description": "支持 ChatGPT 与 Gemini 的图文/多媒体自动化桥接器",
+    "permissions": [
+      "tabs",
+      "downloads",
+      "storage",
+      "alarms"
+    ],
+    "host_permissions": [
+      "https://chatgpt.com/*",
+      "https://gemini.google.com/*",
+      "https://*.googleusercontent.com/*"
+    ],
+    "background": {
+      "service_worker": "background.js"
+    },
+    "content_scripts": [
+      {
+        "matches": [
+          "https://chatgpt.com/*",
+          "https://gemini.google.com/*"
+        ],
+        "js": ["content.js"],
+        "run_at": "document_idle"
+      }
+    ]
+  }
